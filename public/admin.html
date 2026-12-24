@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Where the MeriGali team approves shops and edits the site.">
+<meta name="robots" content="noindex">
+<title>MeriGali team panel</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Station master’s office</h1>
+  <label for="password">Team password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <label class="tick"><input id="see" type="checkbox"> Show password</label>
+  <button class="go" type="submit">Open the panel</button>
+  <p role="alert" id="loginNote"></p>
+  <a href="./">Back to the site</a>
+</form>
+<div id="panel" hidden>
+  <header><b>MeriGali team</b><a href="./" id="view">See the site</a><button type="button" id="logout">Log out</button></header>
+  <nav id="menu" aria-label="Sections"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="editor"><form id="editForm" novalidate></form></dialog>
+<div id="toast" role="status"></div>
+<script src="js/demo.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

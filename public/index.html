@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeriGali: auto fares, food and places in Delhi, Varanasi, Meerut, Lucknow and Jaipur</title>
+<meta name="description" content="Pick a station and the train takes you there. Auto fares, famous shops, places to see, where to stay and a plan for the hours you have.">
+<meta property="og:title" content="MeriGali">
+<meta property="og:description" content="Pick a station. The train takes you to Jaipur, Delhi, Meerut, Lucknow or Varanasi.">
+<meta property="og:image" content="/photos/share.jpg">
+<meta name="theme-color" content="#F7C600">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Mukta:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="rail" id="rail">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="top"><b>MeriGali</b><a href="#add" data-jump="add">Add your shop</a></div>
+  <div class="say" aria-live="polite">
+    <h1 id="say1">Jaipur to Varanasi, five stops</h1>
+    <p id="say2">Tap a station. The signal turns green and the train takes you there.</p>
+  </div>
+  <nav class="line" id="line" aria-label="Choose your city">
+    <button type="button" id="skip" hidden>Skip the ride</button>
+    <div class="track"><i id="dot"></i></div>
+    <ol>
+      <li><button type="button" data-city="jaipur"><span lang="hi">जयपुर</span><strong>Jaipur</strong></button></li>
+      <li><button type="button" data-city="delhi"><span lang="hi">दिल्ली</span><strong>Delhi</strong></button></li>
+      <li><button type="button" data-city="meerut"><span lang="hi">मेरठ</span><strong>Meerut</strong></button></li>
+      <li><button type="button" data-city="lucknow"><span lang="hi">लखनऊ</span><strong>Lucknow</strong></button></li>
+      <li><button type="button" data-city="varanasi"><span lang="hi">वाराणसी</span><strong>Varanasi</strong></button></li>
+    </ol>
+  </nav>
+</header>
+
+<main>
+<div class="down" aria-hidden="true">
+  <svg class="coach" viewBox="0 0 60 190"><rect x="3" y="2" width="54" height="78" rx="14" fill="#C4161C"/><path d="M12 12h36l-5 13H17z" fill="#24343C"/><path d="M14 36h32M14 46h32M14 56h32" stroke="#8E1015" stroke-width="4"/><path d="M27 80h6v8h-6z" fill="#2A2A2A"/><rect x="3" y="88" width="54" height="100" rx="5" fill="#1D4E89"/><rect x="11" y="94" width="38" height="88" rx="3" fill="#8E989C"/><path d="M19 108h22M19 126h22M19 144h22M19 162h22" stroke="#5F6568" stroke-width="5"/></svg>
+</div>
+<div id="city" hidden>
+
+  <section class="exit"><div class="wrap">
+    <p id="intro"></p>
+    <div class="find" role="search">
+      <label for="search">Find a shop, place or dish</label>
+      <input class="box" id="search" type="search" autocomplete="off" placeholder="gajak, fort, hotel">
+      <ul id="found" hidden></ul>
+    </div>
+  </div></section>
+  <nav class="jumps" aria-label="In this city"><div id="jumps"></div></nav>
+
+  <section class="stop plan" id="plan"><div class="wrap">
+    <header class="sign"><span lang="hi">समय</span><h2>How long have you got?</h2></header>
+    <form id="planForm">
+      <fieldset class="hours"><legend>I have</legend>
+        <label><input type="radio" name="hours" value="3" checked><span>3 hours</span></label>
+        <label><input type="radio" name="hours" value="5"><span>half a day</span></label>
+        <label><input type="radio" name="hours" value="9"><span>a full day</span></label>
+      </fieldset>
+      <label for="startAt">and leave the station at <select class="box" id="startAt" name="startAt"></select></label>
+    </form>
+    <div id="ticket" aria-live="polite"></div>
+  </div></section>
+
+  <section class="stop fares" id="fares">
+    <div class="wrap">
+      <header class="sign"><span lang="hi">किराया</span><h2 id="fareTitle"></h2></header>
+      <div class="cols">
+        <fieldset class="routes" id="routes"></fieldset>
+        <div>
+      <div aria-live="polite"><p id="fareInfo"></p><p id="riders"></p><small id="fareNote"></small></div>
+        <details><summary>Took this auto? Tell us what you paid</summary>
+          <form id="paidForm">
+            <label for="pFrom">From<input class="box" id="pFrom" name="start" required></label>
+            <label for="pTo">To<input class="box" id="pTo" name="finish" required></label>
+            <label for="pPaid">You paid (₹)<input class="box" id="pPaid" name="paid" inputmode="numeric" required></label>
+            <label for="pMode">For<select class="box" id="pMode" name="mode"><option value="full">The whole auto</option><option value="seat">One seat</option></select></label>
+            <button class="go" type="submit">Send my fare</button><p role="status"></p>
+          </form></details>
+        </div>
+      </div>
+    </div>
+    <div class="road" aria-hidden="true">
+      <div class="stone" id="from"></div><div class="stone" id="to"></div>
+      <svg id="auto" viewBox="0 0 128 92">
+        <path d="M12 74V34Q12 10 38 8H84Q94 8 99 18L110 46Q120 50 120 62V74Z" fill="#0B5D3B"/>
+        <path d="M12 36Q12 10 38 8H84Q94 8 99 18L103 28H12Z" fill="#F2B705"/>
+        <path d="M24 34H56V56H24ZM64 34H96L103 54H64Z" fill="#DDEBEA"/>
+        <circle cx="80" cy="42" r="6" fill="#5B3A29"/><path d="M71 56Q72 48 80 48T89 56Z" fill="#8A6B3F"/>
+        <path d="M88 50L97 45" stroke="#161616" stroke-width="3"/>
+        <path d="M12 60H120V65H12Z" fill="#F2B705"/><circle cx="118" cy="57" r="4" fill="#fff"/>
+        <g class="w"><circle cx="32" cy="76" r="13" fill="#161616"/><path d="M32 68V84M24 76H40" stroke="#BDBDB8" stroke-width="3"/></g>
+        <g class="w"><circle cx="102" cy="76" r="13" fill="#161616"/><path d="M102 68V84M94 76H110" stroke="#BDBDB8" stroke-width="3"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="stop food" id="food">
+    <div class="wrap"><header class="sign"><span lang="hi">खाना</span><h2 id="foodTitle"></h2></header></div>
+    <div class="sky" id="dish"></div>
+  </section>
+
+  <section class="stop shops" id="shops"><div class="wrap"><header class="sign"><span lang="hi">दुकानें</span><h2 id="shopTitle"></h2></header><div class="gali" id="bazaar"></div></div></section>
+
+  <section class="stop places" id="places"><div id="lead"></div><div class="wrap">
+    <header class="sign"><span lang="hi">घूमने की जगह</span><h2 id="placeTitle"></h2></header>
+    <div class="dial hoursHead" aria-hidden="true"><div><span>6 am</span><span>10 am</span><span>2 pm</span><span>6 pm</span><span>10 pm</span></div></div>
+    <ul id="placeList"></ul>
+  </div></section>
+
+  <section class="stop stay" id="stay"><div class="wrap">
+    <div class="headrow"><header class="sign"><span lang="hi">ठहरना</span><h2 id="stayTitle"></h2></header><div class="kinds" id="kinds" role="group" aria-label="Type of stay"></div></div>
+    <ul class="rooms" id="keys"></ul>
+    <p class="small">Room prices change daily, so check with the hotel.</p>
+  </div></section>
+
+  <section class="stop week" id="bazaars"><div class="wrap"><header class="sign"><span lang="hi">साप्ताहिक बंदी</span><h2 id="weekTitle"></h2></header><div class="scroll"><table id="weekTable"></table></div></div></section>
+
+  <section class="stop year" id="calendar"><div class="wrap"><header class="sign"><span lang="hi">मेले</span><h2 id="yearTitle"></h2></header><ul id="months"></ul></div></section>
+
+  <section class="stop help" id="help"><div class="wrap">
+    <a class="big" id="bigCall"></a><ul id="numbers"></ul><div id="hospitals"></div>
+  </div></section>
+</div>
+
+<section class="stop add" id="add"><div class="wrap">
+  <div><header class="sign"><span lang="hi">आपकी दुकान</span><h2>Own a shop or hotel here?</h2></header>
+  <p>Send us the details. We check that the place is real and call you before it goes on the site.</p>
+  <div class="shop" aria-hidden="true"><div class="name"><h3 id="myName">Your name here</h3></div><p id="myWhat">What you sell</p><p class="where" id="myArea">Your address</p></div></div>
+  <form id="shopForm">
+    <fieldset class="full pick"><legend>What are you adding?</legend>
+      <label><input type="radio" name="kind" value="shop" checked> A shop</label><label><input type="radio" name="kind" value="stay"> A hotel or stay</label></fieldset>
+    <label class="full" for="sName">Name<input class="box" id="sName" name="name" autocomplete="organization" required></label>
+    <label for="sCity">City<select class="box" id="sCity" name="city"><option value="jaipur">Jaipur</option><option value="delhi">Delhi</option><option value="meerut">Meerut</option><option value="lucknow">Lucknow</option><option value="varanasi">Varanasi</option></select></label>
+    <label for="sPhone">Mobile number<input class="box" id="sPhone" name="phone" type="tel" autocomplete="tel" required></label>
+    <label class="full" for="sArea">Address or nearest landmark<input class="box" id="sArea" name="area" autocomplete="street-address" required></label>
+    <label class="full" for="sWhat">What should people know about it?<textarea class="box" id="sWhat" name="what" rows="2" required></textarea></label>
+    <button class="go full" type="submit">Send details to the team</button>
+    <p class="full" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b>MeriGali</b><p>All fares are approximate. Agree on the fare before you sit.</p>
+  <a href="admin.html" id="team" hidden>Team login</a>
+  <details id="creditBox" hidden><summary>Photo credits</summary><ul id="credits"></ul></details>
+</div></footer>
+
+<script src="js/demo.js"></script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
