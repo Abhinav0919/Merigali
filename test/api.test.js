@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createServer } from 'node:http';
 import { openDb } from '../server/db.js';
 import { makeApp } from '../server/app.js';
 import { makePlan } from '../public/shared/plan.js';
@@ -111,6 +112,21 @@ test('a shop request is emailed to the team, and a failed email loses nothing', 
     other.close();
   }
   assert.equal(sent.length, 2); assert.equal(sent[0][0], 'team@example.com'); assert.equal(sent[0][1], 'requests');
+});
+test('the Vercel entry works with only a password set, and keeps its cookie secret', async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'merigali-')), 'v.db');
+  const [one, two] = await Promise.all([openDb('file:' + file), openDb('file:' + file).catch(() => null)]);
+  assert.equal((await one.all('cities')).length, 5); assert.equal(await one.secret(), await one.secret());
+  one.close(); two?.close();
+  Object.assign(process.env, { DATABASE_URL: 'file:' + file, ADMIN_PASSWORD: 'vercel-password' }); delete process.env.SESSION_SECRET;
+  const { default: handler } = await import('../api/index.js'), site = createServer(handler).listen(0);
+  await new Promise(r => site.once('listening', r));
+  const url = `http://localhost:${site.address().port}/api`;
+  assert.equal((await (await fetch(url + '/city/varanasi')).json()).city.name, 'Varanasi');
+  const login = password => fetch(url + '/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
+  assert.equal((await login('platform9')).status, 401);
+  const good = await login('vercel-password'); assert.equal(good.status, 200); assert.match(good.headers.get('set-cookie'), /HttpOnly.*Secure/);
+  site.close();
 });
 test('changing the password logs everyone out, and a weak password keeps login off', async () => {
   const { cookie } = await call('POST', '/admin/login', { password: 'test-password' });
