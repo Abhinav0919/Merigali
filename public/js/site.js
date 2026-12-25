@@ -4,7 +4,7 @@ import { api, safe, sendForm } from './api.js';
 import { makePlan, slotAt, shutOn, clock } from '../shared/plan.js';
 
 const $ = id => document.getElementById(id);
-const mode = document.documentElement.dataset.preview; // unset with a server, 'pages' on GitHub Pages, '' in the private preview
+const mode = document.documentElement.dataset.preview; // unset with a server, 'pages' on GitHub Pages
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -164,16 +164,7 @@ $('shopForm').addEventListener('input', () => {
   const f = $('shopForm').elements;
   $('myName').textContent = f.name.value || 'Your name here'; $('myWhat').textContent = f.what.value || 'What you sell'; $('myArea').textContent = f.area.value || 'Your address';
 });
-sendForm($('shopForm'), '/requests', { done: () => mode === '' ? 'Saved only on this device, because this is a private preview. Open Team login at the bottom to approve it.' : 'We have your details. The team will check and call you.' });
+sendForm($('shopForm'), '/requests', { done: () => 'We have your details. The team will check and call you.' });
 
-if (mode !== '' && !['localhost', '127.0.0.1'].includes(location.hostname)) $('sentBy').hidden = false;
-$('team').hidden = mode !== ''; // the team opens /admin directly, visitors do not need the link
-if (mode === '') $('team').addEventListener('click', e => { // the preview opens the team panel on top of this page
-  e.preventDefault();
-  const box = document.createElement('dialog'); box.id = 'teamBox';
-  box.innerHTML = '<button type="button">Close and go back to the site</button><iframe src="admin.html" title="Team panel"></iframe>';
-  box.firstChild.onclick = () => box.close();
-  box.onclose = () => { box.remove(); if (page) showCity(page.city.id); };
-  document.body.append(box); box.showModal();
-});
+if (!['localhost', '127.0.0.1'].includes(location.hostname)) $('sentBy').hidden = false;
 start(showCity);

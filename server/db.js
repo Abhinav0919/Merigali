@@ -37,16 +37,20 @@ export async function openDb(url = process.env.DATABASE_URL || process.env.TURSO
     async tooMany(who, limit, minutes) {
       const now = Date.now();
       await run('DELETE FROM tries WHERE time < ?', [now - 864e5]);
+      // Written down first and counted after, so many tries sent at the same moment cannot slip past
+      const { lastInsertRowid } = await run('INSERT INTO tries (who, time) VALUES (?, ?)', [who, now]);
       const { n } = plain(await run('SELECT COUNT(*) AS n FROM tries WHERE who = ? AND time > ?', [who, now - minutes * 6e4]))[0];
-      if (n >= limit) return true;
-      await run('INSERT INTO tries (who, time) VALUES (?, ?)', [who, now]);
-      return false;
+      if (n > limit) await run('DELETE FROM tries WHERE rowid = ?', [lastInsertRowid]); // a refused try does not make the wait longer
+      return n > limit;
     },
     /* Signs the login cookies. Made once and kept here, so nobody has to invent or type it. */
     async secret() {
       await run("INSERT OR IGNORE INTO settings (name, value) VALUES ('secret', ?)", [randomBytes(32).toString('hex')]);
       return plain(await run("SELECT value FROM settings WHERE name = 'secret'"))[0].value;
     },
+    /* Logins that were ended. They are cleared after a day, and a login only lasts 8 hours. */
+    async mark(who) { await run('INSERT INTO tries (who, time) VALUES (?, ?)', [who, Date.now()]); },
+    async marked(who) { return !!(await run('SELECT 1 FROM tries WHERE who = ? LIMIT 1', [who])).rows.length; },
     async forget(who) { await run('DELETE FROM tries WHERE who = ?', [who]); },
     close: () => sql.close()
   };

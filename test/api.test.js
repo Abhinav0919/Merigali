@@ -109,7 +109,7 @@ test('the Vercel entry works with only a password set, and keeps its cookie secr
   const url = `http://localhost:${site.address().port}/api`;
   assert.equal((await (await fetch(url + '/city/varanasi')).json()).city.name, 'Varanasi');
   const login = password => fetch(url + '/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
-  assert.equal((await login('platform9')).status, 401);
+  assert.equal((await login('wrong-password')).status, 401);
   const good = await login('vercel-password'); assert.equal(good.status, 200); assert.match(good.headers.get('set-cookie'), /HttpOnly.*Secure/);
   site.close();
 });
@@ -126,7 +126,28 @@ test('changing the password logs everyone out, and a weak password keeps login o
     other.close();
   }
 });
+test('logging out also ends a copy of the cookie', async () => {
+  const { cookie } = await call('POST', '/admin/login', { password: 'test-password' });
+  assert.equal((await call('GET', '/admin/summary', undefined, cookie)).status, 200);
+  await call('POST', '/admin/logout', {}, cookie);
+  assert.equal((await call('GET', '/admin/summary', undefined, cookie)).status, 401);
+});
+test('many logins at the same moment still get only five tries', async () => {
+  const many = await Promise.all(Array.from({ length: 30 }, () => call('POST', '/admin/login', { password: 'no' })));
+  assert.equal(many.filter(r => r.status === 401).length, 5);
+});
 test('login locks after five wrong tries', async () => {
   let last; for (let i = 0; i < 7; i++) last = await call('POST', '/admin/login', { password: 'no' });
   assert.equal(last.status, 429);
+});
+test('one visitor cannot flood the database with reads, and safety headers are set', async () => {
+  const app = makeApp(() => db, { password: 'test-password', secret: 'test-secret' }).listen(0);
+  await new Promise(r => app.once('listening', r));
+  const url = `http://localhost:${app.address().port}/api/city/delhi`, all = [];
+  for (let i = 0; i < 260; i++) all.push((await fetch(url)).status);
+  assert.equal(all[0], 200); assert.ok(all.includes(429));
+  const h = (await fetch(url, { headers: { origin: 'https://other.example' } })).headers;
+  assert.equal(h.get('access-control-allow-origin'), null, 'other sites cannot read the API');
+  for (const part of ["object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"]) assert.ok(h.get('content-security-policy').includes(part));
+  app.close();
 });

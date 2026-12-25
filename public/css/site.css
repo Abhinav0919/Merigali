@@ -252,9 +252,6 @@ body > footer details { flex: 1 0 100%; }
 .lost { display: grid; place-content: center; gap: var(--space-md); min-height: 100svh; padding: var(--space-lg); background: var(--color-board); }
 
 /* only the online preview opens the team panel this way */
-#teamBox { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; }
-#teamBox iframe { display: block; width: 100%; height: calc(100% - 52px); border: 0; }
-#teamBox button { width: 100%; height: 52px; border: 0; background: var(--color-board); font-weight: 700; }
 
 @media (max-width: 60rem) {
   .exit > .wrap, .fares .cols, .help > .wrap, .add > .wrap, .year ul { grid-template-columns: minmax(0, 1fr); }

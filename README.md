@@ -88,7 +88,7 @@ The live site has the server, the database and the team login. A [copy on GitHub
 | Server | Node.js and Express 5 |
 | Database | SQLite on a computer, Turso online |
 | Fonts | Khand for station boards, Mukta for reading. Both have Hindi letters |
-| Tests | Node's own test runner, 12 tests |
+| Tests | Node's own test runner, 15 tests |
 
 The design comes from an Indian railway station: yellow boards with black letters, the red engine, blue coaches. The track from the first screen turns and runs down the whole page, and every section is a stop on it.
 
@@ -172,7 +172,9 @@ screenshots/       pictures for this README
 **How is it kept safe?**
 - SQL values are always sent separately from the query, so typed text can never become SQL.
 - Text from visitors is escaped before it is shown, so it can never run as code.
-- The login cookie is signed, cannot be read by scripts, and ends after 8 hours.
+- The password is compared as a slow, salted scrypt hash.
+- The login cookie is signed, cannot be read by scripts, and ends after 8 hours. Logging out also ends any copy of it.
+- One visitor can ask for at most 120 pages a minute, so nobody can use up the free database.
 - The password never reaches the browser's code. It stays in `.env`, or in Vercel's settings when online.
 - Changing the password logs everyone out. Login stays off if the password is shorter than 10 letters.
 - Five wrong passwords lock the login for 15 minutes. Forms are limited per visitor.

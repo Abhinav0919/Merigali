@@ -7,7 +7,7 @@ import { makeApp } from './app.js';
 
 if (!existsSync('.env') && !process.env.ADMIN_PASSWORD) {
   const password = randomBytes(6).toString('hex');
-  writeFileSync('.env', `ADMIN_PASSWORD=${password}\nSESSION_SECRET=${randomBytes(32).toString('hex')}\nPORT=3000\n`);
+  writeFileSync('.env', `ADMIN_PASSWORD=${password}\nSESSION_SECRET=${randomBytes(32).toString('hex')}\nPORT=3000\n`, { mode: 0o600 }); // only you can read it
   console.log(`\nMade a .env file. Your team password is: ${password}\nYou can change it in .env.\n`);
 }
 dotenv.config({ quiet: true });

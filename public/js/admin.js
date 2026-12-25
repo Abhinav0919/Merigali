@@ -145,7 +145,3 @@ if (mode === 'pages') { // no server here, so no login: say so instead of showin
   $('login').querySelector('.inside').innerHTML = '<p>The team logs in on the full site.</p><a href="https://merigali.vercel.app/admin">Open merigali.vercel.app</a><a href="./">Back to the site</a>';
   $('login').hidden = false;
 } else open().catch(err => showLogin(err.status === 401 ? '' : err.message));
-if (mode === '') {
-  $('view').hidden = $('login').querySelector('a').hidden = true;
-  $('login').querySelector('.inside').insertAdjacentHTML('beforeend', '<p>Private preview. The password here is: platform9</p>');
-}
