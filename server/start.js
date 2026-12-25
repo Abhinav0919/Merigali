@@ -13,5 +13,5 @@ if (!existsSync('.env') && !process.env.ADMIN_PASSWORD) {
 dotenv.config({ quiet: true });
 const db = await openDb();
 const port = process.env.PORT || 3000;
-makeApp(() => db, { password: process.env.ADMIN_PASSWORD, secret: process.env.SESSION_SECRET, inbox: process.env.TEAM_INBOX })
+makeApp(() => db, { password: process.env.ADMIN_PASSWORD, secret: process.env.SESSION_SECRET })
   .listen(port, () => console.log(`MeriGali is running at http://localhost:${port}\nTeam panel: http://localhost:${port}/admin`));

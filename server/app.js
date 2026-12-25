@@ -3,13 +3,12 @@ import express from 'express';
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { handle } from '../public/shared/core.js';
-import { mailTeam } from '../public/shared/mail.js';
 
 const HOURS = 8, SHORTEST = 10, COOKIE = 'merigali_team';
 const hash = text => createHash('sha256').update(String(text)).digest();
 const equal = (a, b) => timingSafeEqual(hash(a), hash(b));
 
-export function makeApp(getDb, { password, secret, inbox, mail = mailTeam, secure = process.env.NODE_ENV === 'production' }) {
+export function makeApp(getDb, { password, secret, secure = process.env.NODE_ENV === 'production' }) {
   const app = express();
   const sign = until => `${until}.${createHmac('sha256', secret + password).update(String(until)).digest('hex')}`;
   // The password is part of the signature, so changing it logs everyone out
@@ -25,7 +24,7 @@ export function makeApp(getDb, { password, secret, inbox, mail = mailTeam, secur
   app.set('trust proxy', 1);
   app.use((req, res, next) => {
     res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin',
-      'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; frame-ancestors 'none'" });
+      'Content-Security-Policy': "default-src 'self'; connect-src 'self' https://formsubmit.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; frame-ancestors 'none'" });
     next();
   });
   app.use(express.static(fileURLToPath(new URL('../public', import.meta.url)), { extensions: ['html'] }));
@@ -49,10 +48,6 @@ export function makeApp(getDb, { password, secret, inbox, mail = mailTeam, secur
     const admin = loggedIn(req);
     if (writes && !req.path.startsWith('/admin/') && await db.tooMany('form ' + who, 8, 60)) return res.status(429).json({ error: 'You have sent many already. Try again in an hour.' });
     const answer = await handle(db, { method: req.method, path: req.path, body: req.body ?? {}, admin });
-    if (inbox && answer.status === 201 && !req.path.startsWith('/admin/')) { // it is saved already, so a failed email loses nothing
-      const site = `${req.protocol}://${req.get('host')}`;
-      await mail(inbox, req.path.split('/')[1], req.body, { Origin: site, Referer: site + '/' }).catch(err => console.error('Email to the team failed:', err.message));
-    }
     res.status(answer.status).json(answer.body);
   });
   app.use((req, res) => res.status(404).sendFile(fileURLToPath(new URL('../public/404.html', import.meta.url))));

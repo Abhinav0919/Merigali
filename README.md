@@ -23,7 +23,7 @@ Jaipur, Delhi, Meerut, Lucknow, Varanasi
 
 You reach a new city and need four things quickly: what the auto should cost, where to eat, what is open, and how much fits in the time you have. MeriGali answers these for five cities on one railway line.
 
-The live demo runs on GitHub Pages, which has no server. Shop requests and fare reports there are emailed to the team through [FormSubmit](https://formsubmit.co). The team login and database need the server: run it on a computer, or put it on Vercel.
+The full site, with the server and team login, is at **[merigali.vercel.app](https://merigali.vercel.app)**. The live demo runs on GitHub Pages, which has no server. Shop requests and fare reports there are emailed to the team through [FormSubmit](https://formsubmit.co). 
 
 ## Screenshots
 
@@ -82,7 +82,7 @@ The live demo runs on GitHub Pages, which has no server. Shop requests and fare 
 | Server | Node.js and Express 5 |
 | Database | SQLite on a computer, Turso online |
 | Fonts | Khand for station boards, Mukta for reading. Both have Hindi letters |
-| Tests | Node's own test runner, 13 tests |
+| Tests | Node's own test runner, 12 tests |
 
 The design comes from an Indian railway station: yellow boards with black letters, the red engine, blue coaches. The track from the first screen turns and runs down the whole page, and every section is a stop on it.
 
@@ -122,7 +122,7 @@ GitHub Pages can only show the demo, because the full site has a server and a da
 
 1. Import this repository at [vercel.com/new](https://vercel.com/new).
 2. In the project's Storage tab, add a **Turso** database. It sets its own address and token.
-3. In Settings, Environment Variables, add `ADMIN_PASSWORD`: your team password, 10 letters or more. Shop requests are emailed to the address in `public/shared/mail.js`; set `TEAM_INBOX` to use another one.
+3. In Settings, Environment Variables, add `ADMIN_PASSWORD`: your team password, 10 letters or more. Shop requests are emailed to the address in `public/shared/mail.js`.
 4. Deploy again. The first visit creates the tables and fills in the starting data. The team panel is at `/admin`.
 
 Never put `.env` on GitHub. `.gitignore` already leaves it out.

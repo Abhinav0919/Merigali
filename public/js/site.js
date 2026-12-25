@@ -166,7 +166,7 @@ $('shopForm').addEventListener('input', () => {
 });
 sendForm($('shopForm'), '/requests', { done: () => mode === '' ? 'Saved only on this device, because this is a private preview. Open Team login at the bottom to approve it.' : 'We have your details. The team will check and call you.' });
 
-if (mode === 'pages') $('sentBy').hidden = false;
+if (mode !== '' && !['localhost', '127.0.0.1'].includes(location.hostname)) $('sentBy').hidden = false;
 $('team').hidden = mode !== ''; // the team opens /admin directly, visitors do not need the link
 if (mode === '') $('team').addEventListener('click', e => { // the preview opens the team panel on top of this page
   e.preventDefault();
