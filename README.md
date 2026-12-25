@@ -1,31 +1,98 @@
+<div align="center">
+
 # MeriGali
 
-A city guide for Jaipur, Delhi, Meerut, Lucknow and Varanasi. Pick a station, and an animated train takes you there.
+**A city guide you ride through. Pick a station, and the train takes you to that city.**
 
-**[Open the live demo](https://abhinav0919.github.io/Merigali/)**
+Jaipur, Delhi, Meerut, Lucknow, Varanasi
 
-The demo runs on GitHub Pages, which has no server. Shop requests and team edits there stay in your own browser. Run it on a computer, or put it on Vercel, to get the real database and login.
+### [Open the live demo](https://abhinav0919.github.io/Merigali/)
+
+[![Live demo](https://img.shields.io/badge/Live_demo-Open_MeriGali-F7C600?style=for-the-badge&labelColor=161616)](https://abhinav0919.github.io/Merigali/)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-161616?style=flat&logo=javascript&logoColor=F7DF1E)
+![Node.js](https://img.shields.io/badge/Node.js-161616?style=flat&logo=nodedotjs&logoColor=5FA04E)
+![Express](https://img.shields.io/badge/Express_5-161616?style=flat&logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-161616?style=flat&logo=sqlite&logoColor=4BA3D9)
+
+<img src="screenshots/ride.gif" width="800" alt="The Meri Gali Express runs past sugarcane fields, over the Ganga and through Lucknow to the ghats of Varanasi">
+
+</div>
+
+## What it is
+
+You reach a new city and need four things quickly: what the auto should cost, where to eat, what is open, and how much fits in the time you have. MeriGali answers these for five cities on one railway line.
+
+The live demo runs on GitHub Pages, which has no server. Shop requests and team edits there stay in your own browser. Run it on a computer, or put it on Vercel, to get the real database and login.
+
+## Screenshots
+
+**The stations.** Each city has its own scene. It follows the real time in India, so after dark the train windows light up and Varanasi gets lamps on its steps.
+
+| Delhi, by day | Varanasi, by night |
+|---|---|
+| <img src="screenshots/delhi.png" alt="New Delhi station with the Red Fort and Jama Masjid"> | <img src="screenshots/varanasi-night.png" alt="Varanasi Junction at night with lamps on the ghats and boats on the Ganga"> |
+
+**Plan and fares.** Say how long you have. The planner picks places that are open, adds food, and works out the autos.
+
+| How long have you got? | Auto fares |
+|---|---|
+| <img src="screenshots/planner.png" alt="A half-day plan in Delhi with times and auto fares"> | <img src="screenshots/fares.png" alt="Delhi auto fares from New Delhi Station"> |
+
+**Food, shops and bazaars.**
+
+| What to eat now | Famous shops |
+|---|---|
+| <img src="screenshots/food.png" alt="Four dishes from morning to night"> | <img src="screenshots/shops.png" alt="Old Delhi food shops drawn as a row of shop fronts"> |
+
+| Which bazaar is shut today | Team panel |
+|---|---|
+| <img src="screenshots/bazaar-days.png" alt="A week of bazaar days, with shutters down on closed days"> | <img src="screenshots/team-panel.png" alt="The team panel with one sample shop request waiting"> |
+
+**On a phone.**
+
+<p>
+<img src="screenshots/phone-varanasi.png" width="24%" alt="Varanasi station on a phone">
+<img src="screenshots/phone-fares.png" width="24%" alt="Varanasi auto fares on a phone">
+<img src="screenshots/phone-shops.png" width="24%" alt="Banaras food shops on a phone">
+<img src="screenshots/phone-places.png" width="24%" alt="Places to see in Varanasi on a phone">
+</p>
 
 ## What it does
 
 **For visitors**
-- Animated railway to choose a city. It follows the real time in India: by night the train windows, station board and clock are lit
-- "How long have you got?": makes a route with places, food, times and rough auto fares
+- Animated railway to choose a city. On a long ride the train runs through the stations in between and crosses the Yamuna and the Ganga
+- A route planner for 3 hours, half a day or a full day. It leaves out places that are shut that day
 - Auto fares, with a form to report what you really paid
 - What to eat at this time of day
-- Famous shops, places to see, places to stay
-- Which bazaar is shut on which day, a city calendar, emergency numbers
+- Famous shops, places to see with opening hours, places to stay
+- Which bazaar is shut on which day, fairs and festivals, emergency numbers
 - Search, and a form to add a shop or hotel
 
 **For the team** (`/admin`)
 - Approve or reject shop requests and fare reports
 - Add, edit, hide or delete everything on the site
 
+## How it is made
+
+| Part | Made with |
+|---|---|
+| Pages | HTML, CSS and JavaScript, with no framework and no build step |
+| Train and scenery | Canvas API, drawn in code. No images or animation library |
+| Server | Node.js and Express 5 |
+| Database | SQLite on a computer, Turso online |
+| Fonts | Khand for station boards, Mukta for reading. Both have Hindi letters |
+| Tests | Node's own test runner, 11 tests |
+
+The design comes from an Indian railway station: yellow boards with black letters, the red engine, blue coaches. The track from the first screen turns and runs down the whole page, and every section is a stop on it.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
+git clone https://github.com/Abhinav0919/Merigali.git
+cd Merigali
 npm install
 npm start
 ```
@@ -84,6 +151,8 @@ server/
   start.js         starts everything on your computer
 api/index.js       starts everything on Vercel
 test/api.test.js   automatic tests
+index.html         sends GitHub Pages visitors to public/
+screenshots/       pictures for this README
 ```
 
 ## Questions someone may ask
@@ -108,5 +177,9 @@ test/api.test.js   automatic tests
 ## Data to check
 
 Meerut and Varanasi fares, Delhi distances, bazaar days marked "Maybe", opening hours and hotels came from articles and an early list. Check them before you share the site widely. Each photo's photographer and licence is listed at the bottom of the site.
+
+## Made by
+
+Abhinav Pandey, [github.com/Abhinav0919](https://github.com/Abhinav0919)
 
 MIT licence for the code. Photos keep their own licences.
