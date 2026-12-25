@@ -12,13 +12,16 @@
 </head>
 <body>
 <form id="login" hidden>
-  <h1>Station master’s office</h1>
-  <label for="password">Team password</label>
+  <div class="board">
+  <header><span lang="hi">टीम लॉगिन</span><h1>Team login</h1></header>
+  <div class="inside">
+  <label for="password">Password</label>
   <input id="password" name="password" type="password" autocomplete="current-password" required>
   <label class="tick"><input id="see" type="checkbox"> Show password</label>
-  <button class="go" type="submit">Open the panel</button>
+  <button class="go" type="submit">Log in</button>
   <p role="alert" id="loginNote"></p>
   <a href="./">Back to the site</a>
+  </div></div>
 </form>
 <div id="panel" hidden>
   <header><b>MeriGali team</b><a href="./" id="view">See the site</a><button type="button" id="logout">Log out</button></header>

@@ -51,7 +51,7 @@ async function open(name = current) {
 }
 $('menu').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (b) act(b, async () => { filter.words = ''; await open(b.dataset.open); $('main').focus(); });
+  if (b) act(b, async () => { filter.words = ''; await open(b.dataset.open); $('main').focus({ preventScroll: true }); });
 });
 
 const hasCity = () => tables[current].fields.some(f => f[0] === 'city');
@@ -142,10 +142,10 @@ function form(row) {
 }
 
 if (mode === 'pages') { // no server here, so no login: say so instead of showing a box that cannot work
-  $('login').innerHTML = '<h1>Station master’s office</h1><p>Team login needs the server. It opens on the full site, not on this address.</p><a href="./">Back to the site</a>';
+  $('login').querySelector('.inside').innerHTML = '<p>The team logs in on the full site.</p><a href="https://merigali.vercel.app/admin">Open merigali.vercel.app</a><a href="./">Back to the site</a>';
   $('login').hidden = false;
 } else open().catch(err => showLogin(err.status === 401 ? '' : err.message));
 if (mode === '') {
   $('view').hidden = $('login').querySelector('a').hidden = true;
-  $('login').insertAdjacentHTML('beforeend', '<p>Private preview. The password here is: platform9</p>');
+  $('login').querySelector('.inside').insertAdjacentHTML('beforeend', '<p>Private preview. The password here is: platform9</p>');
 }

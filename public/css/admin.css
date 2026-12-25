@@ -13,8 +13,16 @@ button{min-height:44px;padding:var(--space-2xs) var(--space-md);border:2px solid
 .yes{background:var(--color-paint-green);border-color:var(--color-paint-green);color:var(--color-paper)}.yes:hover{background:var(--color-ink-2)}.no{color:var(--color-accent-2);border-color:var(--color-accent-2)}
 button:disabled{background:var(--color-paper-3);color:var(--color-muted);cursor:default}button:active{transform:translateY(1px)}
 
-#login{min-height:100dvh;background:var(--color-board);display:grid;align-content:center;gap:var(--space-sm);padding:var(--space-md) max(var(--space-md),calc(50vw - var(--space-2xl)))}
-#login h1{font-size:52px;margin-bottom:var(--space-sm)}#login label{font-weight:700}#login .tick{font-weight:500}#login p{min-height:24px;font-weight:700;color:var(--color-accent-2)}
+/* Login: a station board on two posts, standing beside the track */
+#login{position:relative;overflow:clip;min-height:100dvh;background:var(--color-board);display:grid;grid-template-columns:min(100%,440px);place-content:center;padding:var(--space-xl) var(--space-md) 120px}
+#login::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(var(--color-steel),var(--color-steel)) 0 18px/100% 4px no-repeat,linear-gradient(var(--color-steel),var(--color-steel)) 0 42px/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--color-sleeper) 0 14px,transparent 14px 34px) 0 10px/100% 44px no-repeat,var(--color-ballast)}
+.board{position:relative;background:var(--color-paper);border:4px solid var(--color-ink)}
+.board::before,.board::after{content:"";position:absolute;top:100%;width:12px;height:100vh;background:var(--color-ink)}.board::before{left:15%}.board::after{right:15%}
+.board header{background:var(--color-ink);color:var(--color-board);padding:var(--space-md) var(--space-lg) var(--space-sm);text-align:center}
+.board header span{display:block;font-weight:700;font-size:20px;line-height:1.3}.board h1{font-size:44px}
+.inside{display:grid;gap:var(--space-sm);padding:var(--space-lg)}
+.inside label{font-weight:700}.inside .tick{font-weight:500}.inside .go{min-height:52px;background:var(--color-accent);border-color:var(--color-accent);font-size:18px}.inside .go:hover{background:var(--color-accent-2)}
+.inside p{font-weight:700;color:var(--color-accent-2)}.inside p:empty{display:none}.inside a{justify-self:center;padding:var(--space-xs)}
 
 #panel{display:grid;grid-template:auto 1fr/250px minmax(0,1fr);min-height:100dvh}
 #panel>header{grid-column:1/-1;background:var(--color-ink);color:var(--color-paper);display:flex;gap:var(--space-md);align-items:center;padding:var(--space-xs) var(--space-lg)}
