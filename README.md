@@ -6,9 +6,9 @@
 
 Jaipur, Delhi, Meerut, Lucknow, Varanasi
 
-### [Open the live demo](https://abhinav0919.github.io/Merigali/)
+### [Open the live site](https://merigali.vercel.app)
 
-[![Live demo](https://img.shields.io/badge/Live_demo-Open_MeriGali-F7C600?style=for-the-badge&labelColor=161616)](https://abhinav0919.github.io/Merigali/)
+[![Live site](https://img.shields.io/badge/Live_site-Open_MeriGali-F7C600?style=for-the-badge&labelColor=161616)](https://merigali.vercel.app)
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-161616?style=flat&logo=javascript&logoColor=F7DF1E)
 ![Node.js](https://img.shields.io/badge/Node.js-161616?style=flat&logo=nodedotjs&logoColor=5FA04E)
@@ -23,7 +23,7 @@ Jaipur, Delhi, Meerut, Lucknow, Varanasi
 
 You reach a new city and need four things quickly: what the auto should cost, where to eat, what is open, and how much fits in the time you have. MeriGali answers these for five cities on one railway line.
 
-The full site, with the server and team login, is at **[merigali.vercel.app](https://merigali.vercel.app)**. The live demo runs on GitHub Pages, which has no server. Shop requests and fare reports there are emailed to the team through [FormSubmit](https://formsubmit.co). 
+The live site has the server, the database and the team login. A [copy on GitHub Pages](https://abhinav0919.github.io/Merigali/) has no server, so nobody can log in there. On both, shop requests and fare reports are emailed to the team through [FormSubmit](https://formsubmit.co).
 
 ## Screenshots
 
@@ -45,9 +45,15 @@ The full site, with the server and team login, is at **[merigali.vercel.app](htt
 |---|---|
 | <img src="screenshots/food.png" alt="Four dishes from morning to night"> | <img src="screenshots/shops.png" alt="Old Delhi food shops drawn as a row of shop fronts"> |
 
-| Which bazaar is shut today | Team panel |
+| Which bazaar is shut today |
+|---|
+| <img src="screenshots/bazaar-days.png" width="50%" alt="A week of bazaar days, with shutters down on closed days"> |
+
+**The team side.** Shop requests wait here until someone on the team approves them.
+
+| Team login | Team panel |
 |---|---|
-| <img src="screenshots/bazaar-days.png" alt="A week of bazaar days, with shutters down on closed days"> | <img src="screenshots/team-panel.png" alt="The team panel with one sample shop request waiting"> |
+| <img src="screenshots/team-login.png" alt="The team login, drawn as a station board standing beside the track"> | <img src="screenshots/team-panel.png" alt="The team panel with one sample shop request waiting"> |
 
 **On a phone.**
 
