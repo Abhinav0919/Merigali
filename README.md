@@ -23,7 +23,7 @@ Jaipur, Delhi, Meerut, Lucknow, Varanasi
 
 You reach a new city and need four things quickly: what the auto should cost, where to eat, what is open, and how much fits in the time you have. MeriGali answers these for five cities on one railway line.
 
-The live demo runs on GitHub Pages, which has no server. Shop requests and team edits there stay in your own browser. Run it on a computer, or put it on Vercel, to get the real database and login.
+The live demo runs on GitHub Pages, which has no server. Shop requests and fare reports there are emailed to the team through [FormSubmit](https://formsubmit.co). The team login and database need the server: run it on a computer, or put it on Vercel.
 
 ## Screenshots
 
@@ -82,7 +82,7 @@ The live demo runs on GitHub Pages, which has no server. Shop requests and team 
 | Server | Node.js and Express 5 |
 | Database | SQLite on a computer, Turso online |
 | Fonts | Khand for station boards, Mukta for reading. Both have Hindi letters |
-| Tests | Node's own test runner, 11 tests |
+| Tests | Node's own test runner, 12 tests |
 
 The design comes from an Indian railway station: yellow boards with black letters, the red engine, blue coaches. The track from the first screen turns and runs down the whole page, and every section is a stop on it.
 
@@ -120,11 +120,13 @@ To use your own photo, put it in `public/photos` and write its name in the team 
 
 GitHub Pages can only show the demo, because the full site has a server and a database. Use Vercel and Turso for that.
 
-1. Make a database at [turso.tech](https://turso.tech). Copy its URL and make a token.
-2. Push this folder to GitHub. Then import it at [vercel.com](https://vercel.com).
-3. In Vercel, add these settings under Environment Variables:
-   `ADMIN_PASSWORD`, `SESSION_SECRET` (long random text), `DATABASE_URL`, `DATABASE_TOKEN`
-4. Deploy. The first visit creates the tables and fills in the starting data.
+1. Import this repository at [vercel.com/new](https://vercel.com/new).
+2. In the project's Storage tab, add a **Turso** database. It sets its own address and token.
+3. In Settings, Environment Variables, add:
+   - `ADMIN_PASSWORD`: your team password, 10 letters or more
+   - `SESSION_SECRET`: any long random text
+   - `TEAM_INBOX`: the email address that should get shop requests
+4. Deploy again. The first visit creates the tables and fills in the starting data. The team panel is at `/admin`.
 
 Never put `.env` on GitHub. `.gitignore` already leaves it out.
 
@@ -138,13 +140,14 @@ public/            what the browser gets
   js/site.js       draws each section of a city
   js/admin.js      the team panel
   js/api.js        talks to the server, sends forms
-  js/demo.js       switches to demo mode on GitHub Pages
-  js/preview.js    keeps the demo's data in the browser
+  js/demo.js       notices when the site is on GitHub Pages
+  js/preview.js    answers from the files when there is no server
   shared/          used by both the browser and the server
     tables.js      describes every table, once
     core.js        the rules: what a visitor or the team may do
     plan.js        the route planner
     seed.js        the first data
+    mail.js        emails requests to the team
 server/
   app.js           web server, login, limits
   db.js            the database

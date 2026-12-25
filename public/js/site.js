@@ -4,7 +4,7 @@ import { api, safe, sendForm } from './api.js';
 import { makePlan, slotAt, shutOn, clock } from '../shared/plan.js';
 
 const $ = id => document.getElementById(id);
-const preview = document.documentElement.hasAttribute('data-preview');
+const mode = document.documentElement.dataset.preview; // unset with a server, 'pages' on GitHub Pages, '' in the private preview
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -69,7 +69,7 @@ function drawFare(i) {
   a.querySelectorAll('.w').forEach(g => { g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center'; g.animate([{ rotate: '0deg' }, { rotate: '1440deg' }], how); });
 }
 $('routes').addEventListener('change', e => drawFare(+e.target.value));
-sendForm($('paidForm'), '/reports', { extra: () => ({ city: page.city.id }), done: () => 'Thank you. The team checks it, then it joins the fare above.' });
+sendForm($('paidForm'), '/reports', { extra: () => ({ city: page.city.id }), done: () => mode === 'pages' ? 'Thank you. It was emailed to the team, who check it before changing a fare.' : 'Thank you. The team checks it, then it joins the fare above.' });
 
 /* ---------- Food by time ---------- */
 const SLOTS = { morning: ['Morning', '5 to 11 am'], afternoon: ['Afternoon', '11 am to 4 pm'], evening: ['Evening', '4 to 8 pm'], night: ['Night', 'after 8 pm'] };
@@ -164,10 +164,11 @@ $('shopForm').addEventListener('input', () => {
   const f = $('shopForm').elements;
   $('myName').textContent = f.name.value || 'Your name here'; $('myWhat').textContent = f.what.value || 'What you sell'; $('myArea').textContent = f.area.value || 'Your address';
 });
-sendForm($('shopForm'), '/requests', { done: () => preview ? 'This is a demo, so it is saved only on this device. The team has not received it. Open Team login at the bottom to see how approval works.' : 'We have your details. The team will check and call you.' });
+sendForm($('shopForm'), '/requests', { done: () => mode === '' ? 'Saved only on this device, because this is a private preview. Open Team login at the bottom to approve it.' : 'We have your details. The team will check and call you.' });
 
-$('team').hidden = !preview; // the team opens /admin directly, visitors do not need the link
-if (preview) $('team').addEventListener('click', e => { // the preview opens the team panel on top of this page
+if (mode === 'pages') $('sentBy').hidden = false;
+$('team').hidden = mode !== ''; // the team opens /admin directly, visitors do not need the link
+if (mode === '') $('team').addEventListener('click', e => { // the preview opens the team panel on top of this page
   e.preventDefault();
   const box = document.createElement('dialog'); box.id = 'teamBox';
   box.innerHTML = '<button type="button">Close and go back to the site</button><iframe src="admin.html" title="Team panel"></iframe>';

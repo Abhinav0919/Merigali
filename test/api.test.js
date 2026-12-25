@@ -97,6 +97,21 @@ test('an older database gets the new cities and keeps what the team changed', as
   assert.equal((await now.all('places', { city: 'delhi' })).length, 6);
   now.close();
 });
+test('a shop request is emailed to the team, and a failed email loses nothing', async () => {
+  const sent = [];
+  for (const works of [true, false]) {
+    const mail = async (...x) => { sent.push(x); if (!works) throw new Error('down'); };
+    const other = makeApp(() => db, { password: 'test-password', secret: 'mail ' + works, inbox: 'team@example.com', mail }).listen(0);
+    await new Promise(r => other.once('listening', r));
+    const post = body => fetch(`http://localhost:${other.address().port}/api/requests`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const before = (await db.all('requests')).length;
+    assert.equal((await post({ ...shop, phone: '12' })).status, 422); // a wrong form is not emailed
+    assert.equal((await post(shop)).status, 201);
+    assert.equal((await db.all('requests')).length, before + 1);
+    other.close();
+  }
+  assert.equal(sent.length, 2); assert.equal(sent[0][0], 'team@example.com'); assert.equal(sent[0][1], 'requests');
+});
 test('changing the password logs everyone out, and a weak password keeps login off', async () => {
   const { cookie } = await call('POST', '/admin/login', { password: 'test-password' });
   assert.equal((await call('GET', '/admin/summary', undefined, cookie)).status, 200);

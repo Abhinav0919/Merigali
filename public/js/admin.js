@@ -3,7 +3,7 @@ import { api, safe } from './api.js';
 import { tables, CITIES } from '../shared/tables.js';
 
 const $ = id => document.getElementById(id);
-const preview = document.documentElement.hasAttribute('data-preview');
+const mode = document.documentElement.dataset.preview; // see site.js
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const CITY = { ...CITIES, all: 'Everywhere' };
 let current = 'requests', rows = [], filter = { city: '', words: '' };
@@ -141,8 +141,11 @@ function form(row) {
   $('editor').showModal();
 }
 
-if (preview) {
+if (mode === 'pages') { // no server here, so no login: say so instead of showing a box that cannot work
+  $('login').innerHTML = '<h1>Station master’s office</h1><p>Team login needs the server. It opens on the full site, not on this address.</p><a href="./">Back to the site</a>';
+  $('login').hidden = false;
+} else open().catch(err => showLogin(err.status === 401 ? '' : err.message));
+if (mode === '') {
   $('view').hidden = $('login').querySelector('a').hidden = true;
-  $('login').insertAdjacentHTML('beforeend', '<p>This is a demo. The password here is: platform9</p>');
+  $('login').insertAdjacentHTML('beforeend', '<p>Private preview. The password here is: platform9</p>');
 }
-open().catch(err => showLogin(err.status === 401 ? '' : err.message));

@@ -1,5 +1,5 @@
 /* Keeps the data. On your laptop it is one file, merigali.db.
-   Online, set DATABASE_URL and DATABASE_TOKEN to use a free Turso database with the same code. */
+   Online it uses a free Turso database with the same code. Vercel's Turso add-on sets the TURSO_ names by itself. */
 import { createClient } from '@libsql/client';
 import { tables } from '../public/shared/tables.js';
 import { seed } from '../public/shared/seed.js';
@@ -8,7 +8,7 @@ const SQL = { int: 'INTEGER', number: 'REAL', yesno: 'INTEGER' };
 const named = name => { if (!Object.hasOwn(tables, name)) throw new Error(`No table called ${name}`); return name; };
 const columns = name => new Set(['id', 'live', ...tables[named(name)].fields.map(f => f[0])]);
 
-export async function openDb(url = process.env.DATABASE_URL || 'file:merigali.db', authToken = process.env.DATABASE_TOKEN) {
+export async function openDb(url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || 'file:merigali.db', authToken = process.env.DATABASE_TOKEN || process.env.TURSO_AUTH_TOKEN) {
   const sql = createClient({ url, authToken });
   const run = async (text, args = []) => (await sql.execute({ sql: text, args }));
   const plain = result => result.rows.map(r => ({ ...r }));
